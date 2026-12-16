@@ -22,7 +22,8 @@ $routes = [
     "auth/logout"     => __DIR__ . "/module/auth/logout.php",
     "dashboard/index" => __DIR__ . "/module/dashboard/index.php",
     "profil/index"    => __DIR__ . "/module/profil/index.php",
-    "admin/kelola"    => __DIR__ . "/module/admin/kelola.php"
+    "admin/kelola"    => __DIR__ . "/module/admin/kelola.php",
+    "artikel/api-demo" => __DIR__ . "/module/artikel/api-demo.php",
 ];
 
 $protectedRoutes = [

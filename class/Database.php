@@ -75,5 +75,58 @@ class Database
         $stmt->bind_param("ssss", $nama, $email, $passwordHash, $role);
         return $stmt->execute();
     }
+
+    public function getAllArticles()
+    {
+        $result = $this->conn->query(
+            "SELECT id, judul, isi FROM artikel ORDER BY id DESC"
+        );
+        $data = [];
+        while ($row = $result->fetch_assoc()) {
+            $data[] = $row;
+        }
+        return $data;
+    }
+    
+    public function insertArtikel($judul, $isi)
+    {
+        $stmt = $this->conn->prepare(
+            "INSERT INTO artikel (judul, isi) VALUES (?, ?)"
+        );
+        $stmt->bind_param("ss", $judul, $isi);
+
+        if ($stmt->execute()) {
+            return $stmt->insert_id;
+        }
+        return 0;
+    }
+
+    public function findArtikelById($id)
+    {
+        $stmt = $this->conn->prepare(
+            "SELECT id, judul, isi FROM artikel WHERE id = ? LIMIT 1"
+        );
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        return $stmt->get_result()->fetch_assoc() ?: null;
+    }
+
+    public function updateArtikel($id, $judul, $isi)
+    {
+        $stmt = $this->conn->prepare(
+            "UPDATE artikel SET judul = ?, isi = ? WHERE id = ?"
+        );
+        $stmt->bind_param("ssi", $judul, $isi, $id);
+        $stmt->execute();
+        return $stmt->affected_rows;
+    }
+
+    public function deleteArtikel($id)
+    {
+        $stmt = $this->conn->prepare("DELETE FROM artikel WHERE id = ?");
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        return $stmt->affected_rows;
+    }
 }
 ?>
